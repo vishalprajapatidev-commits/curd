@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        input[type="text"],
+        select {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h2 {
+            font-size: 20px;
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Smart Converter</h1>
+        <form method="post">
+            {% csrf_token %}
+            <label for="value">Enter Value</label>
+            <input type="text" id="value" name="value" required>
+            <label for="conversion_type">Select Conversion</label>
+            <select id="conversion_type" name="conversion_type" required>
+                <option value="dollar_to_rupees">Dollar to Rupees</option>
+                <option value="rupees_to_dollar">Rupees to Dollar</option>
+                <option value="centimeter_to_feet">Centimeter to Feet</option>
+                <option value="kilometer_to_mile">Kilometer to Mile</option>
+                <option value="pound_to_kilogram">Pound to Kilogram</option>
+                <option value="fahrenheit_to_celsius">Fahrenheit to Celsius</option>
+            </select>
+            <button type="submit">Calculate</button>
+        </form>
+        {% if converted_value is not None %}
+            <h2>Converted Value: {{ converted_value }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
